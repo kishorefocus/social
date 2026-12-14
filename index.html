@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090f" />
+  <title>PromptReel — AI Video Prompt Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sticky Glass Header -->
+    <header class="top-bar">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </div>
+          <div>
+            <h1>PromptReel</h1>
+            <p class="brand-sub">AI Video Prompt Studio</p>
+          </div>
+        </div>
+        <div class="stats-pill" title="Visible video prompt packs">
+          <span class="pulse-dot"></span>
+          <span id="visibleCount">8</span> Packs
+        </div>
+      </div>
+
+      <!-- Page / Tab Switcher -->
+      <div class="tab-bar" role="tablist" aria-label="Prompt collections">
+        <div class="tab-indicator" aria-hidden="true"></div>
+        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="page-custom" data-tab="custom" type="button">
+          <span class="tab-icon">✦</span>
+          <span>My Prompts</span>
+          <span class="tab-badge">8</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="page-samples" data-tab="samples" type="button">
+          <span class="tab-icon">◈</span>
+          <span>Sample Packs</span>
+          <span class="tab-badge">5</span>
+        </button>
+      </div>
+
+      <!-- Search Input -->
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search prompts, shots, camera..."
+          aria-label="Search AI video prompts"
+          autocomplete="off"
+        />
+        <button id="clearSearch" class="clear-btn" type="button" aria-label="Clear search" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Category Filter Pills (shown on Samples tab) -->
+      <nav class="filter-scroll" id="sampleFilters" aria-label="Sample categories" hidden>
+        <button class="filter-pill active" data-filter="all" type="button">All (5)</button>
+        <button class="filter-pill" data-filter="cyberpunk" type="button">Cyberpunk</button>
+        <button class="filter-pill" data-filter="nature" type="button">Ocean</button>
+        <button class="filter-pill" data-filter="anime" type="button">Anime</button>
+        <button class="filter-pill" data-filter="scifi" type="button">Sci-Fi</button>
+        <button class="filter-pill" data-filter="macro" type="button">Macro</button>
+      </nav>
+    </header>
+
+    <!-- ===================================================== -->
+    <!-- PAGE 1: PROMPTS FROM prompt.md + images/*.png         -->
+    <!-- ===================================================== -->
+    <main class="feed tab-page active" id="page-custom" role="tabpanel">
+
+      <!-- 1. Arrival & Lobby Entrance -->
+      <article class="video-card" style="--stagger: 0;">
+        <header class="card-header-media" role="button" tabindex="0" aria-label="Preview Arrival & Lobby Entrance frame">
+          <img src="images/Arrival%26LobbyEntrance.png" alt="Young Indian man in burgundy double-breasted suit arriving at luxury lobby" loading="eager" />
+          <div class="media-scrim"></div>
+          <div class="media-top-badges">
+            <span class="model-badge"><span class="sparkle">✦</span> Google Flow</span>
+            <span class="meta-badge">26s · 3 Parts</span>
+          </div>
+          <div class="media-bottom">
+            <div class="media-title-group">
+              <span class="scene-index">REEL 01</span>
+              <h2>Arrival &amp; Lobby Entrance</h2>
+            </div>
+            <button class="copy-all-btn" type="button" data-copy-pack aria-label="Copy all parts for Arrival & Lobby Entrance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-main">Part 1 · 00:00–00:10 (10s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Part 1 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Part 1: Arrival &amp; Lobby Entrance (00:00 – 00:10 | 10 Seconds)
+Character Reference: Young Indian man with short styled black hair, neatly trimmed beard and mustache, confident expression, wearing a tailored burgundy double-breasted suit with gold buttons, a champagne satin dress shirt, a gold lapel brooch, and metallic gold dress loafers.
+
+00:00–00:02 | Camera: Static low-angle shot near the front wheel of a black luxury coupe parked outside a modern stone building. Action: The rear-hinged suicide door swings open, revealing a burgundy leather interior.
+00:02–00:05 | Camera: Low-angle close-up tracking shot. Action: The man steps out of the car onto the stone courtyard pavement, highlighting his burgundy trousers and metallic gold shoes, with a brief flash of the gold hood ornament.
+00:05–00:07 | Camera: Medium shot transitioning into a low-angle wide pull-back shot. Action: He buttons and adjusts his burgundy blazer, striding confidently toward the camera across the courtyard in front of the parked black luxury car and glass skyscrapers.
+00:07–00:09 | Camera: Medium tracking shot moving backward in front of him. Action: He walks toward the revolving glass entrance with a bearded bodyguard in a black suit and tie following closely behind him.
+00:09–00:10 | Camera: Low-angle wide shot inside a massive sun-drenched glass-and-steel lobby with polished reflective floors. Action: He and his bodyguard enter the grand lobby while two corporate employees on the right bow respectfully.</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-camera">Part 2 · 00:10–00:20 (10s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Part 2 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Part 2: Lobby Greeting &amp; Elevator Reveal (00:10 – 00:20 | 10 Seconds)
+Character Reference: Same young Indian man in the tailored burgundy double-breasted suit with gold buttons, champagne satin shirt, and gold lapel brooch.
+
+00:10–00:13 | Camera: Medium close-up tracking shot moving backward as he walks through the bright glass lobby. Action: He walks smoothly with a composed, subtle smile, nodding slightly as he passes the bowing employees.
+00:13–00:16 | Camera: Medium close-up tracking shot. Action: He turns slightly toward the staff on his left, raises his hand in a calm, confident wave of acknowledgment, and smiles warmly.
+00:16–00:17 | Camera: Following shot from behind. Action: He walks down an executive corridor under warm linear wood-and-LED ceiling lights toward the elevators.
+00:17–00:19 | Camera: Tight close-up shot through parting metallic elevator doors. Action: The elevator doors slide open smoothly, revealing a sharp, symmetrical close-up of his serious, focused face.
+00:19–00:20 | Camera: High-angle wide shot of a large, dark-carpeted, wood-paneled executive office suite with a central conference table. Action: He walks through the tall double doors into his private office.</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-style">Part 3 · 00:20–00:26 (6s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Part 3 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Part 3: Executive Office &amp; Desk Power Shot (00:20 – 00:26 | 6 Seconds)
+Character Reference: Same young Indian man in the tailored burgundy double-breasted suit with gold buttons, champagne satin shirt, and gold lapel brooch.
+
+00:20–00:22 | Camera: Medium tracking shot inside the executive office moving backward as he approaches the main desk. Action: He strides purposefully forward with a serious expression and reaches his right hand toward the executive chair.
+00:22–00:24 | Camera: Close-up tracking shot of his hand. Action: He places his hand firmly on the top edge of the black leather executive chair as he steps behind the desk.
+00:24–00:26 | Camera: Medium shot behind a glossy wooden executive desk with floor-to-ceiling windows overlooking a city skyline, followed by a fast, dramatic push-in to a tight close-up. Action: He sits down smoothly at the desk, leans forward slightly, and locks an intense, confident gaze directly into the camera.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Nighttime Exterior & Convoy -->
+      <article class="video-card" style="--stagger: 1;">
+        <header class="card-header-media" role="button" tabindex="0" aria-label="Preview Nighttime Exterior Shot frame">
+          <img src="images/Nighttimeexteriorshot.png" alt="Nighttime exterior shot with man in sunglasses, black jacket, rain and convoy" loading="lazy" />
+          <div class="media-scrim"></div>
+          <div class="media-top-badges">
+            <span class="model-badge"><span class="sparkle">✦</span> Google Flow</span>
+            <span class="meta-badge">28s · 3 Parts</span>
+          </div>
+          <div class="media-bottom">
+            <div class="media-title-group">
+              <span class="scene-index">REEL 02</span>
+              <h2>Nighttime Exterior &amp; Convoy</h2>
+            </div>
+            <button class="copy-all-btn" type="button" data-copy-pack aria-label="Copy all parts for Nighttime Exterior & Convoy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-main">Part 1 · 00:00–00:10 (10s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Part 1 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Part 1: 10 Seconds (00:00–00:10)
+Time Code: 00:00-00:01 | Camera Move: Static close-up shot | Scene: Nighttime exterior, close-up of a car's hood emblem in the rain | Characters: None | Actions: Rain falling on car hood and emblem
+Time Code: 00:01-00:02 | Camera Move: Static medium shot | Scene: Nighttime outdoor setting | Characters: Young South Asian man in sunglasses (matching attached reference) | Actions: Man standing outdoors at night wearing sunglasses and a black jacket
+Time Code: 00:02-00:05 | Camera Move: Tracking shot moving forward | Scene: Nighttime road with convoy of cars and helicopter above | Characters: None | Actions: Helicopter hovering with spotlight on, cars driving on a wet road at night
+Time Code: 00:05-00:09 | Camera Move: Static interior close-up | Scene: Inside car at night | Characters: Young South Asian man driving (matching attached reference) | Actions: Man driving a car with a focused expression
+Time Code: 00:09-00:10 | Camera Move: Static close-up shot | Scene: Nighttime exterior, close-up of car emblem in rain | Characters: None | Actions: Raindrops falling on car hood</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-camera">Part 2 · 00:10–00:20 (10s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Part 2 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Part 2: 10 Seconds (00:10–00:20)
+Time Code: 00:00-00:02 (00:10-00:12 overall) | Camera Move: Static close-up shot | Scene: Nighttime exterior, close-up of car emblem in rain | Characters: None | Actions: Raindrops continuing to fall on the wet car hood
+Time Code: 00:02-00:06 (00:12-00:16 overall) | Camera Move: Static medium shot | Scene: Nighttime exterior in front of large building | Characters: Young South Asian man (matching attached reference), Bodyguard, Police guard | Actions: Bodyguard holding umbrella for the man getting out of the car, man wearing a black jacket and adjusting his watch while police guard stands nearby
+Time Code: 00:06-00:10 (00:16-00:20 overall) | Camera Move: Tracking shot | Scene: Nighttime courtyard or driveway | Characters: Young South Asian man walking (matching attached reference) | Actions: Man walking confidently in slow motion toward the entrance</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-style">Part 3 · 00:20–00:28 (8s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Part 3 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Part 3: 8 Seconds (00:20–00:28)
+Time Code: 00:00-00:05 (00:20-00:25 overall) | Camera Move: Pan and push-in shots | Scene: Crowd behind barrier at night | Characters: Excited crowd members | Actions: Crowd holding up phones, recording, cheering, and screaming
+Time Code: 00:05-00:06 (00:25-00:26 overall) | Camera Move: Static medium shot | Scene: Nighttime outdoor setting | Characters: Young South Asian man in sunglasses (matching attached reference) | Actions: Man in black jacket and sunglasses looking away with a calm, composed expression
+Time Code: 00:06-00:08 (00:26-00:28 overall) | Camera Move: High-angle drone shot | Scene: Large lighted mansion at night with helicopter and cars | Characters: None | Actions: Helicopter hovering over mansion driveway with convoy of cars arriving</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Corridor Rise & Backlit Stage Walk (Clips 1–3) -->
+      <article class="video-card" style="--stagger: 2;">
+        <header class="card-header-media" role="button" tabindex="0" aria-label="Preview Corridor Rise & Stage Walk frame">
+          <img src="images/Corridor%20Rise%20%26%20Low-Angle%20Boots%20Walking%20Shot.png" alt="Backstage corridor silhouette and low-angle boots walking shot" loading="lazy" />
+          <div class="media-scrim"></div>
+          <div class="media-top-badges">
+            <span class="model-badge"><span class="sparkle">✦</span> Google Flow</span>
+            <span class="meta-badge">15s · Clips 1–3</span>
+          </div>
+          <div class="media-bottom">
+            <div class="media-title-group">
+              <span class="scene-index">REEL 03</span>
+              <h2>Corridor Rise &amp; Stage Walk</h2>
+            </div>
+            <button class="copy-all-btn" type="button" data-copy-pack aria-label="Copy all clips for Corridor Rise & Stage Walk">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-main">Clip 1 · 00:00–00:03</span>
+              <button class="copy-btn" type="button" aria-label="Copy Clip 1 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Cinematic multi-shot sequence, warm amber and deep shadow color grade, 35mm film grain, slow motion.
+Shot 1 (00:00-00:01): Eye-level medium close-up directly behind a young South Asian man in pure dark silhouette, with short thick wavy black hair. He sits in a dimly lit, gritty backstage corridor lined with warm glowing wall sconces and wooden ladders leaning on the left wall, blurred crew members in the midground, and a blindingly bright warm golden-white arched doorway far ahead creating volumetric haze. He lowers his arm and smoothly rises upward from his chair into frame.
+Shot 2 (00:01-00:03): Hard cut to an extreme low-angle, ground-level close-up inches above a dusty concrete corridor floor, tilted slightly downward. The camera tracks backward at floor level as heavy black laced combat boots and dark pants stride powerfully toward the lens, casting long, dramatic dark shadows stretched forward across the floor from intense golden backlighting behind him.</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-camera">Clip 2 · 00:03–00:08</span>
+              <button class="copy-btn" type="button" aria-label="Copy Clip 2 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Cinematic sequence matching warm golden tungsten lighting, high contrast, shallow depth of field, 35mm anamorphic look.
+Shot 1 (00:03-00:05): Sudden whip-tilt downward from dark hair locking sharply into an extreme macro close-up filling the entire frame—tight crop focusing strictly on the furrowed brow, nose bridge, and piercing dark brown eyes of the young Indian man from the reference image, with warm medium-brown skin, thick dark eyebrows, and an intense, focused stare off-camera. Warm amber rim light highlights fine skin texture against deep shadows.
+Shot 2 (00:05-00:08): Brief handheld side tracking glance past a seated backstage crew member in a dark hallway, smoothly transitioning into a centered rear medium-wide tracking shot following behind the man in full dark silhouette. He strides confidently down the center of the narrow backstage corridor past standing crew members on both sides toward a blazing golden-white arched exit filled with glowing mist. Near the doorway, he briefly rests both hands on his hips as he walks forward.</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-style">Clip 3 · 00:08–00:15</span>
+              <button class="copy-btn" type="button" aria-label="Copy Clip 3 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Dramatic slow-motion backlit sequence in dense golden stage smoke, warm amber glow, crisp dark silhouette, cinematic 35mm texture.
+Shot 1 (00:08-00:11): Slightly tilted low-angle rear medium tracking shot following the young South Asian man from behind as he walks with slow, confident swagger into thick glowing haze. He wears a loose black collared shirt with sleeves rolled to the elbows. A massive circular golden stage spotlight blazes softly through the mist on the left side of the frame, wrapping his shoulders and short wavy hair in bright rim light.
+Shot 2 (00:11-00:13): Cut to a centered rear medium shot looking into thick swirling golden smoke with distant blurred arena structures behind him; the man stands/strides forward in dark silhouette with both hands resting firmly on his hips.
+Shot 3 (00:13-00:15): Tighter rear medium close-up in dark silhouette against bright overhead stage floodlights and glowing fog. He raises both arms and elbows outward to sharply flip and adjust his black shirt collar, then lowers his hands smoothly.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Smoky Stage Hero Reveal (Clip 4) -->
+      <article class="video-card" style="--stagger: 3;">
+        <header class="card-header-media" role="button" tabindex="0" aria-label="Preview Smoky Stage Hero Reveal frame">
+          <img src="images/Cinematic%20hero%20reveal.png" alt="Cinematic hero reveal emerging through amber-gold backlit stage smoke" loading="lazy" />
+          <div class="media-scrim"></div>
+          <div class="media-top-badges">
+            <span class="model-badge"><span class="sparkle">✦</span> Google Flow</span>
+            <span class="meta-badge">9s · Clip 4</span>
+          </div>
+          <div class="media-bottom">
+            <div class="media-title-group">
+              <span class="scene-index">REEL 04</span>
+              <h2>Smoky Stage Hero Reveal</h2>
+            </div>
+            <button class="copy-all-btn" type="button" data-copy-pack aria-label="Copy Smoky Stage Hero Reveal prompt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-main">Clip 4 · 00:15–00:24 (9s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Clip 4 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Cinematic hero reveal, slow motion, smooth continuous slow dolly push-in, pitch-black background with dense swirling amber-gold backlit smoke, warm overhead spotlight, shallow depth of field, 35mm film grain.
+Starts at a front eye-level medium-wide shot as thick clouds of warm-lit smoke billow across the frame from left to right. Emerging slowly through the parting smoke toward the camera is the young Indian man from the reference image, preserving his exact facial features: thick wavy black hair swept naturally on top, furrowed brow, thick dark eyebrows, intense dark brown eyes, warm medium-brown skin, and neatly trimmed short black beard and mustache. He wears a matte black button-down shirt with sleeves rolled to the elbows, unbuttoned slightly at the collar to reveal a small silver cross pendant on a thin chain, with dark bracelets and a watch on his wrists.
+He walks slowly forward looking slightly downward with a serious, brooding expression as the smoke clears around his shoulders. The camera executes a steady, unbroken slow zoom/dolly-in to a dramatic chest-up medium close-up. In the final two seconds, he slowly raises his chin and locks an intense, commanding stare directly into the camera lens as warm golden light sculpts his face.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. White G-Wagon Forest Convoy -->
+      <article class="video-card" style="--stagger: 4;">
+        <header class="card-header-media header-fallback" role="button" tabindex="0" aria-label="Preview G-Wagon Forest Convoy header">
+          <div class="fallback-art" aria-hidden="true">
+            <span class="fallback-badge-art">16:9 · GOLDEN HOUR CONVOY</span>
+          </div>
+          <div class="media-scrim"></div>
+          <div class="media-top-badges">
+            <span class="model-badge"><span class="sparkle">✦</span> Google Flow</span>
+            <span class="meta-badge">26s · 2 Parts</span>
+          </div>
+          <div class="media-bottom">
+            <div class="media-title-group">
+              <span class="scene-index">REEL 05</span>
+              <h2>G-Wagon Forest Convoy</h2>
+            </div>
+            <button class="copy-all-btn" type="button" data-copy-pack aria-label="Copy all parts for G-Wagon Forest Convoy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-main">Part 1 · 00:00–00:13 (13s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Part 1 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Cinematic 16:9 widescreen film footage, moody warm golden-hour color grading, rich contrast, anamorphic depth of field, 4K realistic live-action.
+
+00:00–00:02: Low-angle front three-quarter tracking shot with a subtle pan-right as a glossy white Mercedes-AMG G-Wagon with glowing round LED headlights leads a convoy of two black luxury SUVs driving down a narrow forest road surrounded by tall dense trees and dappled sunlight.
+00:02–00:03: Hard cut to a high-altitude top-down aerial drone shot gliding smoothly over a thick, dark-green forest canopy.
+00:03–00:04: Ground-level wide side-profile pan-right shot framed behind low roadside bushes and rocks, capturing the white G-Wagon followed by the two black SUVs cruising left-to-right across the forest trail.
+00:04–00:06: High-angle aerial drone shot looking straight down through a gap in the dense woods, steadily zooming out and ascending as the white G-Wagon speeds along the narrow dirt path and disappears under the trees.
+00:06–00:08: Cut to a luxury estate driveway with large square stone paving tiles, trimmed green hedges, and palm trees silhouetted against a warm golden sunset sky. A low-angle camera pans smoothly left from behind a foreground bush to reveal the white G-Wagon pulling onto the paved driveway and coming to a full stop.
+00:08–00:13: Cut to a locked-off static extreme close-up focused sharply on the front right round headlight and black vertical-slat grille of the stationary white G-Wagon filling the right two-thirds of the frame, leaving the left third softly out of focus with warm golden backlight and green hedges. In the blurred background on the left, the driver's door swings open and the man from the reference image—young South Asian man with thick voluminous wavy jet-black hair, short trimmed mustache and jawline beard, intense expression, wearing a fitted patterned collared button-down shirt—steps out of the white G-Wagon and stands beside the open door.</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-camera">Part 2 · 00:13–00:26 (13s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Part 2 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Seamless continuation of Part 1, same cinematic 16:9 widescreen live-action aesthetic, warm golden-hour sunset lighting, shallow depth of field, smooth slow-motion swagger, featuring the exact same man from the reference image (young South Asian man with thick voluminous wavy jet-black hair, defined dark brows, intense brooding dark eyes, neatly trimmed mustache and short beard, wearing a fitted dark patterned collared shirt with top buttons open, wristwatch, dark pinstripe trousers, and polished black dress shoes).
+
+00:00–00:04 (00:13–00:17): Begins on the exact locked-off static tight close-up of the white Mercedes-AMG G-Wagon's front round headlight and black grille in crisp focus on the right two-thirds of the frame. In the softly blurred left background, the man firmly shuts the SUV door, turns forward, and begins walking slowly around the front of the parked car toward the camera while reaching toward his wrist.
+00:04–00:07 (00:17–00:20): Cut to a centered, eye-level medium walking shot (waist-up) framed directly in front of the parked white G-Wagon (with a black SUV softly blurred on the far left). The shot starts momentarily out of focus and executes a smooth cinematic rack focus onto the man's face as he walks slowly and confidently straight toward the camera in slow motion, looking directly into the lens with a stern, composed expression while adjusting his left shirt cuff and wristwatch.
+00:07–00:09 (00:20–00:22): Hard cut to a ground-level low-angle close-up (ankle-height) angled slightly sideways along the stone-tiled driveway, capturing his polished black leather formal shoes and dark pinstripe trousers taking a slow, commanding step forward in crisp focus with softly blurred grass and stone walls behind.
+00:09–00:13 (00:22–00:26): Cut to a tight chest-up close-up walking shot tracking smoothly backward at eye level to maintain exact framing as he continues walking slowly toward the camera, the white G-Wagon heavily blurred directly behind him. In smooth slow motion, he raises both hands to slide on dark black rectangular sunglasses, briefly adjusts the frames, lowers his hands, and stares straight into the camera with an intense, unapologetic expression.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Tight Close-Up & Lollipop Shot -->
+      <article class="video-card" style="--stagger: 5;">
+        <header class="card-header-media" role="button" tabindex="0" aria-label="Preview Tight Close-Up & Lollipop Shot frame">
+          <img src="images/Tight%20Close-Up%20%26%20Lollipop%20Shot.png" alt="Vintage plaid shirt vertical 9:16 close-up with yellow lollipop" loading="lazy" />
+          <div class="media-scrim"></div>
+          <div class="media-top-badges">
+            <span class="model-badge"><span class="sparkle">✦</span> Vertical 9:16</span>
+            <span class="meta-badge">13s · 2 Clips</span>
+          </div>
+          <div class="media-bottom">
+            <div class="media-title-group">
+              <span class="scene-index">REEL 06</span>
+              <h2>Tight Close-Up &amp; Lollipop</h2>
+            </div>
+            <button class="copy-all-btn" type="button" data-copy-pack aria-label="Copy all clips for Tight Close-Up & Lollipop">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-main">Clip 1 · 00:00–00:04 (4s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Clip 1 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Vertical 9:16 cinematic film shot. A young South Asian man matching the exact facial features, warm brown skin tone, dark intense eyes, straight nose, dark mustache, and neatly trimmed short beard of the reference image, now styled with thick, voluminous long wavy black hair falling loosely across his forehead and past his ears. He wears a vintage red, orange, and cream plaid collared button-down shirt and optional clear-framed eyeglasses.
+
+00:00-00:01: Fade in from deep shadow on a tight macro close-up of his hand holding a round yellow lollipop on a white stick in the lower foreground, with his lower face softly out of focus behind it.
+00:01-00:02.5: The camera tilts gently upward and smoothly racks focus into an intimate, tight extreme close-up filling the vertical frame from chin to forehead at a slightly low eye-level angle. He glances down at the yellow lollipop, raises it to his lips, and puts it fully into his mouth.
+00:02.5-00:04: The tight close-up holds completely steady as his fingers release the stick, leaving the white lollipop stick resting between his lips while he stares deadpan and intensely straight into the camera.
+
+Moody, dim indoor room lit by warm golden-amber tungsten side lighting, deep shadows, shallow depth of field, subtle 35mm film grain, rich cinematic contrast.</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-camera">Clip 2 · 00:04–00:13 (9s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Clip 2 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Vertical 9:16 cinematic continuous single-take shot matching the same dimly lit vintage room, warm amber lighting, and character: a young South Asian man with the exact facial features, dark mustache, and short trimmed beard of the reference image, styled with thick, voluminous long wavy black hair covering the back of his neck and ears, wearing a red, orange, and cream plaid collared button-down shirt, dark blue jeans, and a thin silver bracelet.
+
+00:04-00:07: Starts as a very tight, intimate over-the-right-shoulder close-up from behind his right side, focusing closely on the back of his thick long hair, jawline, plaid shirt collar, and the white lollipop stick sticking out of his mouth in side profile as he sits hunched slightly forward looking down at a desk.
+00:07-00:09.5: The camera begins a slow, smooth, continuous backward pull-out from the tight close-up into a medium three-quarter shot, revealing him seated in a wooden cane-back chair at a patterned desk holding a smartphone in his hands, next to a small framed photo, a cat figurine, and soft daylight filtering through a patterned curtain. Mid pull-back, keeping his shoulders angled toward the desk, he slowly turns his head over his right shoulder directly toward the camera with a sharp, intense, slightly startled gaze, the white lollipop stick still in his mouth.
+00:09.5-00:13: The camera continues pulling back smoothly to a medium-wide three-quarter shot, revealing a dark wooden cabinet behind him. He tilts his chin slightly upward, holding his gaze up toward/just above the camera as his mouth parts slightly in quiet realization while keeping the lollipop stick in place.
+
+Natural cinematic pacing, shallow depth of field transitioning to medium focus, warm tungsten room light mixed with soft window backlight, 35mm film texture.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Cinematic Luxury Lifestyle Commercial -->
+      <article class="video-card" style="--stagger: 6;">
+        <header class="card-header-media" role="button" tabindex="0" aria-label="Preview Luxury Lifestyle Commercial frame">
+          <img src="images/Cinematic%20luxury%20lifestylecommercial.png" alt="All-black tailored suit luxury lifestyle commercial in closet and elevator" loading="lazy" />
+          <div class="media-scrim"></div>
+          <div class="media-top-badges">
+            <span class="model-badge"><span class="sparkle">✦</span> 4K Anamorphic</span>
+            <span class="meta-badge">21s · 2 Parts</span>
+          </div>
+          <div class="media-bottom">
+            <div class="media-title-group">
+              <span class="scene-index">REEL 07</span>
+              <h2>Luxury Lifestyle Commercial</h2>
+            </div>
+            <button class="copy-all-btn" type="button" data-copy-pack aria-label="Copy all parts for Luxury Lifestyle Commercial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-main">Part 1 · 00:00–00:10 (10s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Part 1 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Cinematic luxury lifestyle commercial, 4K, anamorphic lens, rich warm shadows and golden highlights, sharp filmic contrast, fast rhythmic editorial cuts. Subject consistency: the young South Asian man from the reference image, maintaining his exact facial features, warm medium-brown skin, intense dark brown eyes, slightly furrowed dark eyebrows, neatly trimmed short black beard and mustache, and thick, voluminous wavy jet-black hair styled neatly with a textured front sweep.
+
+[00:00-00:01] Symmetrical medium-wide rear tracking shot gliding slowly forward inside a luxury dark-wood walk-in closet lined with tailored black suits under warm vertical LED strips; seen from behind in a fitted black dress shirt and black trousers, he pushes open tall double wooden wardrobe doors with both hands.
+[00:01-00:02] Static extreme close-up macro shot with shallow depth of field of his fingers fastening a silver cufflink onto his black shirt cuff, fast cut to a static extreme close-up framed from his neatly bearded jawline to his collar as he tightens a black textured knit necktie.
+[00:02-00:03] Static extreme close-up macro shot of his wrist adjusting the black shirt sleeve over a brushed stainless-steel octagonal chronograph watch with a black dial.
+[00:03-00:05] Symmetrical front medium shot facing a paneled walk-in closet mirror with a smooth slow zoom-in; he swings a tailored black suit jacket over his shoulders, adjusts the lapels firmly, and locks eyes with the camera—cutting into a razor-sharp extreme close-up eye shot highlighting his intense gaze, defined brows, and thick wavy black hair before sliding on sleek dark sunglasses.
+[00:05-00:06] Ultra low-angle floor-level close-up on glossy beige marble with vertical warm LED reflections as polished black leather Oxford dress shoes step firmly forward, quick cut to an extreme close-up side profile of his bearded jawline and neck as a fine mist of cologne sprays onto his neck.
+[00:06-00:07] Medium-close rear shot pushing slowly in behind the back of his thick wavy black hair and tailored black suit shoulders as he stands before glowing brushed-gold elevator doors.
+[00:07-00:08.5] Low-angle side tracking walking shot framed tightly from knee to floor level, smoothly matching his stride from left to right across glossy black-and-gold veined marble flooring—polished black leather shoes striding purposefully while a black leather briefcase swings slightly at his side.
+[00:08.5-00:10] Static wide symmetrical one-point-perspective shot down a luxury dark wood apartment corridor with glowing crystal wall sconces; at the far end, brushed-gold elevator doors open as he steps inside with his briefcase and turns to face straight ahead.</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-camera">Part 2 · 00:10–00:21 (11s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Part 2 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Cinematic luxury lifestyle commercial, 4K, anamorphic lens, moody high-contrast lighting transitioning from warm gold interior tones to sleek dark underground garage shadows, smooth cinematic motion. Subject consistency: the exact same young South Asian man from the reference image in his all-black tailored suit, black shirt, black knit tie, stainless-steel chronograph watch, neatly trimmed short black beard and mustache, and thick, voluminous wavy jet-black hair.
+
+[00:10-00:12.5] Symmetrical medium-close front shot inside the wood-paneled and brushed-gold luxury elevator, performing a dramatic slow zoom-in straight into a tight close-up eye shot; standing centered, holding his black leather briefcase with one hand while touching his watch cuff with the other, he gazes intensely straight into the lens (without sunglasses or peering sharply over sleek dark frames) as heavy bronze metallic elevator doors smoothly slide shut from both sides, framing his eyes in a narrowing vertical slit until cutting to black.
+[00:12.5-00:15] Low-angle rear tracking forward walking shot inside a dimly lit concrete underground parking garage with warm amber uplights along the walls; seen walking purposefully from behind carrying his black leather briefcase toward a parked matte-black luxury sports sedan, its sharp white LED headlights and red taillights suddenly flicker on to illuminate the concrete floor.
+[00:15-00:16.5] Static medium side-profile shot inside the dark luxury car cockpit accented with cool blue ambient lighting and brown leather seats; he sits in the driver's seat, pulls the car door firmly shut, and grips the steering wheel with a calm, focused expression.
+[00:16.5-00:18] Static tight close-up inside the illuminated cockpit focusing on the digital dashboard and his hand—showing the stainless-steel chronograph watch—firmly shifting the automatic gear lever into drive.
+[00:18-00:21] Static low-angle rear shot centered tightly behind the matte-black sports sedan in the underground parking garage; the bright red LED taillights glow intensely as the car launches forward, accelerating swiftly straight down the dim concrete lane into the distance.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. Mountain Fortress War Drums -->
+      <article class="video-card" style="--stagger: 7;">
+        <header class="card-header-media" role="button" tabindex="0" aria-label="Preview Mountain Fortress War Drums frame">
+          <img src="images/Deep,%20booming%20synchronized%20war%20drums.png" alt="Epic crimson mountain fortress staircase lined with drummers in golden dust" loading="lazy" />
+          <div class="media-scrim"></div>
+          <div class="media-top-badges">
+            <span class="model-badge"><span class="sparkle">✦</span> Google Flow</span>
+            <span class="meta-badge">23s · 2 Parts</span>
+          </div>
+          <div class="media-bottom">
+            <div class="media-title-group">
+              <span class="scene-index">REEL 08</span>
+              <h2>Fortress &amp; War Drums Entrance</h2>
+            </div>
+            <button class="copy-all-btn" type="button" data-copy-pack aria-label="Copy all parts for Fortress & War Drums Entrance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-main">Part 1 · 00:00–00:11 (11s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Part 1 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Cinematic epic action entrance, 16:9 widescreen, high-contrast film look with warm dusty sunlight, desaturated sepia-slate shadows, deep crimson architectural tones, and flying golden dust particles. No on-screen text, no captions, no watermarks.
+
+Character consistency: Maintain the exact facial features, warm medium-brown skin, intense furrowed thick dark eyebrows, deep-set dark brown eyes, groomed short dark mustache and neatly trimmed short full beard, and thick, voluminous wavy jet-black hair of the South Asian man in the reference image. He wears a tailored dark charcoal-black slim-fit suit jacket over an unbuttoned dark shirt, black trousers, and dark dress shoes.
+
+[00:00–00:01] Extreme macro close-up at drum-surface height (100mm lens, very shallow depth of field): a massive traditional hide kettle drum fills the lower frame with a second drum blurred in the bottom-right foreground; an unseen strike explodes a dense plume of pale dust and fine grit violently upward into sunlit air.
+[00:01–00:06] Cut to a low-angle symmetrical rear tracking shot (35mm lens, camera positioned low at knee-to-waist height centered at the foot of a grand stone staircase): dozens of shirtless drummers in white wraps line both sides of the courtyard and ascending stairs, hammering rows of huge bowl-shaped drums in unison as thick golden-white dust billows across the steps. Towering ahead is a monumental crimson Tibetan-style mountain fortress with massive ornate dark metallic double doors, flanked by tiered white stone cliffside buildings. At 00:01.2, the man in the dark suit enters from the right foreground (close rear waist-up framing showing his thick black hair and tailored shoulders), steps onto the center line, and walks purposefully forward toward the stairs. The camera glides forward slowly behind him, keeping exact low-angle distance as he transitions from a medium-close rear shot to a full-body rear shot reaching the first steps, followed by a brief 0.4-second beat-synced fade to black at 00:05.8.
+[00:06–00:08.5] Cut to an extreme low-angle foreground close-up skimming right across the flat top of a huge drumhead (85mm telephoto lens, shallow depth of field): a heavy wooden mallet strikes the left side of the drumhead in crisp slow motion, launching bouncing dark sand and dust particles high into the air. Softly out of focus in the mid-ground right, the man in the dark suit walks left-to-right in side profile, head held high, his thick dark hair and bearded silhouette catching warm rim light past rows of pounding drummers.
+[00:08.5–00:10] Cut to a symmetrical wide low-angle establishing shot centered at the base of the grand staircase (24mm wide lens, steady hold): captures the colossal scale of the crimson central keep, giant ornate doors, and terraced white mountainside citadel under a bright dusty sky, with the lone man in the black suit centered mid-staircase between two symmetrical corridors of vigorously beating drummers.
+[00:10–00:11] Sharp beat-synced cut to an extreme close-up eye shot (100mm macro lens, eye-level, tight horizontal crop from forehead hairline to bridge of nose): razor-sharp focus on the man's intense, unflinching dark brown eyes and deeply furrowed thick dark eyebrows from the reference image, edge of his thick jet-black hair visible at the top of the frame, fine golden dust motes drifting across warm sunlit skin.
+
+Audio: Deep, booming synchronized war drums, crisp leather impacts, echoing mountain resonance, and subtle wind.</p>
+          </div>
+
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-camera">Part 2 · 00:11–00:23 (12s)</span>
+              <button class="copy-btn" type="button" aria-label="Copy Part 2 prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Continuation of the cinematic epic mountain fortress entrance, 16:9 widescreen, matching warm sunlit haze, desaturated gritty contrast, deep crimson fortress keep, and swirling dust. No on-screen text, no captions, no watermarks.
+
+Character consistency: Same South Asian man from the reference image with identical facial features, intense furrowed dark brows, dark eyes, groomed short mustache and trimmed beard, thick voluminous jet-black hair, wearing the tailored dark charcoal-black suit jacket over an open-collar dark shirt and black trousers.
+
+[00:00–00:02] High-angle over-the-drum foreground close-up positioned on the upper-left side of the grand staircase looking slightly downward (50mm lens, shallow depth of field): a drummer's muscular arm and wooden drumstick slam down onto a large drumhead in the immediate lower foreground, erupting a spray of dark grit and dust across the lens. Visible beyond the drum in the lower mid-ground, the man in the dark suit strides powerfully forward up the stairs toward the camera, framed front-facing by long receding rows of drums on both sides, his thick black hair and intense expression clearly recognizable.
+[00:02–00:04.5] Cut to a low-angle rear medium-wide tracking shot directly behind him on the upper steps (35mm lens, camera angled upward): the man climbs steadily toward the towering ornate bronze-and-iron double doors of the massive crimson keep while shirtless drummers in white wraps flank both sides of the wide stone steps, slamming their giant drums in tight rhythm.
+[00:04.5–00:06.5] Cut to a wider, steeper low-angle shot from further down the staircase looking up (24mm wide lens): foreground drummers frame the left and right edges as the camera tilts sharply upward, dwarfing the lone man near the top of the stairs beneath the monumental crimson fortress tower and surrounding white hillside citadel against a bright overcast sky.
+[00:06.5–00:08.5] Cut to a sweeping high-angle aerial drone wide establishing shot hovering high above the entire mountain valley (28mm wide aerial lens, slow majestic pull-back): reveals the full sprawling Tibetan-style fortress complex perched atop a steep rocky peak surrounded by dark jagged mountain ranges, golden-roofed crimson central temple, dense white terraced stone buildings, winding left-side mountain road, circular entry plaza, and the long straight staircase lined with drummers.
+[00:08.5–00:10.2] Cut to a high-angle symmetrical bird's-eye top-down tracking shot looking steeply downward (35mm lens, locked overhead alignment): follows the lone man in the dark suit walking dead-center up the straight narrow stone walkway cutting through rugged dark rocky terrain, bordered symmetrically on both sides by evenly spaced circular drums and drummers leading toward a semicircular drum plaza at the top of the frame.
+[00:10.2–00:12] Cut to a dramatic front-facing medium-full walking shot centered on the staircase (85mm lens, eye-level looking slightly down, dark rocky edge softly framing the extreme left foreground): starts slightly soft-focused and snaps into crisp focus as the man strides directly toward the camera with commanding posture in his open dark blazer and dark shirt, seamlessly pushing in to a final sharp close-up of his intense eyes, furrowed brow, and thick black hair before a clean fade to black.
+
+Audio: Escalating, thunderous synchronized drums building to a massive final percussive strike that echoes into silence on the fade to black.</p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- PAGE 2: HARDCODED SAMPLE PACKS                        -->
+    <!-- ===================================================== -->
+    <main class="feed tab-page" id="page-samples" role="tabpanel" hidden>
+
+      <!-- SAMPLE 1: Cyberpunk Rainy Alleyway -->
+      <article class="video-card" data-category="cyberpunk" style="--stagger: 0;">
+        <header class="card-header-media" role="button" tabindex="0" aria-label="Preview Neo-Tokyo Rain Alley frame">
+          <img src="images/cyberpunk-rain.jpg" alt="Cyberpunk neon alleyway in heavy rain with glowing reflections" loading="lazy" />
+          <div class="media-scrim"></div>
+          <div class="media-top-badges">
+            <span class="model-badge"><span class="sparkle">✦</span> Veo 3</span>
+            <span class="meta-badge">16:9 · 8s · 24fps</span>
+          </div>
+          <div class="media-bottom">
+            <div class="media-title-group">
+              <span class="scene-index">SAMPLE 01</span>
+              <h2>Neo-Tokyo Rain Alley</h2>
+            </div>
+            <button class="copy-all-btn" type="button" data-copy-pack aria-label="Copy all prompts for Neo-Tokyo Rain Alley">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-main">01 · Master Scene</span>
+              <button class="copy-btn" type="button" aria-label="Copy Master Scene prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">A lone figure holding a translucent umbrella walks slowly down a narrow rain-soaked cyberpunk Tokyo alleyway at midnight. Glowing cyan and magenta holographic signs shimmer across wet black asphalt puddles while warm steam rises from street vents.</p>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-camera">02 · Camera &amp; Motion</span>
+              <button class="copy-btn" type="button" aria-label="Copy Camera and Motion prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Low-angle Steadicam tracking shot gliding forward just above puddle reflections, 35mm anamorphic lens f/1.4, shallow depth of field, subtle handheld micro-shake, smooth 24fps cinematic motion blur.</p>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-style">03 · Lighting &amp; Grade</span>
+              <button class="copy-btn" type="button" aria-label="Copy Lighting and Grade prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Volumetric rain streaks backlit by neon signage, rich teal-and-magenta color grading, specular wet highlights, Blade Runner 2049 atmosphere, zero flicker, photorealistic textures.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SAMPLE 2: Bioluminescent Ocean -->
+      <article class="video-card" data-category="nature" style="--stagger: 1;">
+        <header class="card-header-media" role="button" tabindex="0" aria-label="Preview Bioluminescent Abyss frame">
+          <img src="images/bioluminescent-ocean.jpg" alt="Glowing bioluminescent jellyfish drifting in deep dark ocean" loading="lazy" />
+          <div class="media-scrim"></div>
+          <div class="media-top-badges">
+            <span class="model-badge"><span class="sparkle">✦</span> Sora 2</span>
+            <span class="meta-badge">16:9 · 10s · 60fps</span>
+          </div>
+          <div class="media-bottom">
+            <div class="media-title-group">
+              <span class="scene-index">SAMPLE 02</span>
+              <h2>Bioluminescent Abyss</h2>
+            </div>
+            <button class="copy-all-btn" type="button" data-copy-pack aria-label="Copy all prompts for Bioluminescent Abyss">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-main">01 · Master Scene</span>
+              <button class="copy-btn" type="button" aria-label="Copy Master Scene prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Translucent bioluminescent jellyfish pulsing gracefully through a pitch-black deep ocean trench. Electric blue and violet tendrils trail like silk ribbons as microscopic glowing plankton drift past in slow motion.</p>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-camera">02 · Camera &amp; Motion</span>
+              <button class="copy-btn" type="button" aria-label="Copy Camera and Motion prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Ultra-smooth underwater macro dolly-in with gentle 15-degree orbital drift, 100mm macro housing lens, hypnotic 60fps fluid physics, weightless buoyancy.</p>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-style">03 · Lighting &amp; Grade</span>
+              <button class="copy-btn" type="button" aria-label="Copy Lighting and Grade prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Subsurface scattering through gelatinous membranes, internal neon-cyan luminescence, faint volumetric caustic rays from far above, National Geographic deep-sea documentary realism.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SAMPLE 3: Alpine Viaduct Train -->
+      <article class="video-card" data-category="anime" style="--stagger: 2;">
+        <header class="card-header-media" role="button" tabindex="0" aria-label="Preview Golden Hour Viaduct Express frame">
+          <img src="images/alpine-train.jpg" alt="Vintage red train crossing stone viaduct over misty emerald mountains at sunset" loading="lazy" />
+          <div class="media-scrim"></div>
+          <div class="media-top-badges">
+            <span class="model-badge"><span class="sparkle">✦</span> Kling 2.1</span>
+            <span class="meta-badge">16:9 · 5s · 24fps</span>
+          </div>
+          <div class="media-bottom">
+            <div class="media-title-group">
+              <span class="scene-index">SAMPLE 03</span>
+              <h2>Golden Hour Viaduct Express</h2>
+            </div>
+            <button class="copy-all-btn" type="button" data-copy-pack aria-label="Copy all prompts for Golden Hour Viaduct Express">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-main">01 · Master Scene</span>
+              <button class="copy-btn" type="button" aria-label="Copy Master Scene prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">A vintage crimson steam train with warm glowing cabin windows glides across an ancient curved stone viaduct high above misty emerald mountain valleys at golden hour. Soft white steam puffs curl into amber sunset clouds.</p>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-camera">02 · Camera &amp; Motion</span>
+              <button class="copy-btn" type="button" aria-label="Copy Camera and Motion prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Sweeping aerial drone pan keeping pace parallel to the train, parallax pine trees in foreground, gentle wind rustling alpine grass, dreamy 24fps cel-animated cadence.</p>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-style">03 · Lighting &amp; Grade</span>
+              <button class="copy-btn" type="button" aria-label="Copy Lighting and Grade prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Hand-painted Studio Ghibli watercolor background aesthetic, warm golden sunbeams piercing valley mist, nostalgic pastel highlights, crisp linework.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SAMPLE 4: Desert Floating Monolith -->
+      <article class="video-card" data-category="scifi" style="--stagger: 3;">
+        <header class="card-header-media" role="button" tabindex="0" aria-label="Preview Obsidian Monolith Horizon frame">
+          <img src="images/desert-monolith.jpg" alt="Colossal floating black obsidian monolith over red sand dunes with two tiny astronauts" loading="lazy" />
+          <div class="media-scrim"></div>
+          <div class="media-top-badges">
+            <span class="model-badge"><span class="sparkle">✦</span> Runway Gen-4</span>
+            <span class="meta-badge">16:9 · 10s · 24fps</span>
+          </div>
+          <div class="media-bottom">
+            <div class="media-title-group">
+              <span class="scene-index">SAMPLE 04</span>
+              <h2>Obsidian Monolith Horizon</h2>
+            </div>
+            <button class="copy-all-btn" type="button" data-copy-pack aria-label="Copy all prompts for Obsidian Monolith Horizon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-main">01 · Master Scene</span>
+              <button class="copy-btn" type="button" aria-label="Copy Master Scene prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">A colossal brutalist black obsidian monolith hovers silently above vast red desert sand dunes at twilight, surrounded by swirling dust vortices. Two tiny astronauts stand silhouetted on a foreground dune ridge looking up in awe.</p>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-camera">02 · Camera &amp; Motion</span>
+              <button class="copy-btn" type="button" aria-label="Copy Camera and Motion prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Monumental wide-angle IMAX crane-up from behind the astronauts, 24mm Panavision lens, sand particles blowing horizontally across frame, imperceptibly slow levitation of the monolith.</p>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-style">03 · Lighting &amp; Grade</span>
+              <button class="copy-btn" type="button" aria-label="Copy Lighting and Grade prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Denis Villeneuve Dune cinematography, warm burnt-amber rim light against dusty slate sky, atmospheric haze, fine 35mm film grain, epic scale.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SAMPLE 5: Espresso Macro Pour -->
+      <article class="video-card" data-category="macro" style="--stagger: 4;">
+        <header class="card-header-media" role="button" tabindex="0" aria-label="Preview Velvet Crema Slow-Mo frame">
+          <img src="images/espresso-macro.jpg" alt="Slow motion macro espresso pour with golden crema in clear glass cup" loading="lazy" />
+          <div class="media-scrim"></div>
+          <div class="media-top-badges">
+            <span class="model-badge"><span class="sparkle">✦</span> Luma Ray 2</span>
+            <span class="meta-badge">16:9 · 5s · 120fps</span>
+          </div>
+          <div class="media-bottom">
+            <div class="media-title-group">
+              <span class="scene-index">SAMPLE 05</span>
+              <h2>Velvet Crema Slow-Mo</h2>
+            </div>
+            <button class="copy-all-btn" type="button" data-copy-pack aria-label="Copy all prompts for Velvet Crema Slow-Mo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy All</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-main">01 · Master Scene</span>
+              <button class="copy-btn" type="button" aria-label="Copy Master Scene prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Rich tiger-striped golden-crema espresso pours in velvety slow motion from a stainless naked portafilter into a crystal-clear double-walled glass cup on dark matte slate, with tiny coffee droplets suspended mid-air.</p>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-camera">02 · Camera &amp; Motion</span>
+              <button class="copy-btn" type="button" aria-label="Copy Camera and Motion prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Extreme close-up 120fps Phantom-style slow motion, robotic slider push-in, 90mm macro lens f/2.8, razor-sharp focus on cascading crema swirls.</p>
+          </div>
+          <div class="prompt-item">
+            <div class="prompt-item-head">
+              <span class="prompt-tag tag-style">03 · Lighting &amp; Grade</span>
+              <button class="copy-btn" type="button" aria-label="Copy Lighting and Grade prompt">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <p class="prompt-text">Warm tungsten rim lighting illuminating wisps of rising steam against a moody dark studio backdrop, luxury commercial beverage look, rich caramel contrast.</p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Shared Empty State -->
+    <div class="empty-state" id="emptyState" hidden>
+      <div class="empty-icon">✦</div>
+      <h3>No matching prompts</h3>
+      <p>Try another keyword or clear your filters.</p>
+      <button class="reset-filter-btn" id="resetFiltersBtn" type="button">Reset filters</button>
+    </div>
+
+    <!-- Bottom Sheet / Image Lightbox Preview -->
+    <div class="sheet-backdrop" id="previewSheet" hidden aria-hidden="true">
+      <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <button class="sheet-close" id="sheetClose" type="button" aria-label="Close preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div class="sheet-image-wrap" id="sheetImageWrap">
+          <img id="sheetImage" src="" alt="" />
+        </div>
+        <div class="sheet-body">
+          <div class="sheet-meta-row">
+            <span class="model-badge" id="sheetModel"></span>
+            <span class="meta-badge" id="sheetMeta"></span>
+          </div>
+          <h3 id="sheetTitle"></h3>
+          <p class="sheet-hint">Tap any part in the list to copy individually, or copy the complete combined prompt below.</p>
+          <button class="sheet-copy-full" id="sheetCopyFull" type="button">
+            Copy Complete Combined Prompt
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast-check" aria-hidden="true">✓</span>
+      <span id="toastText">Prompt copied to clipboard!</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
