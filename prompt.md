@@ -224,3 +224,37 @@ Exact shot-by-shot camera choreography synchronized to pounding rhythmic drumbea
 [00:10.2–00:12] Cut to a dramatic front-facing medium-full walking shot centered on the staircase (85mm lens, eye-level looking slightly down, dark rocky edge softly framing the extreme left foreground): starts slightly soft-focused and snaps into crisp focus as the man strides directly toward the camera with commanding posture in his open dark blazer and dark shirt, seamlessly pushing in to a final sharp close-up of his intense eyes, furrowed brow, and thick black hair before a clean fade to black.
 
 Audio: Escalating, thunderous synchronized drums building to a massive final percussive strike that echoes into silence on the fade to black.
+
+
+Nature Enjoy Shot with Car
+shot 1 (00:00–00:02) — Static Medium Shot Inside Car
+
+Cinematic 35mm static medium shot inside a classic vintage white convertible Mercedes-Benz with deep red leather interior, camera positioned on the passenger side looking across at the driver. The South Asian man from the reference image (thick wavy black hair, defined dark eyebrows, intense dark eyes, short trimmed black beard and mustache) sits relaxed in the driver's seat wearing an off-white linen short-sleeve shirt, dark trousers, and a silver wristwatch. His right arm drapes casually across the top of the passenger seatback while his left hand grips the top of the classic black steering wheel. He gazes out the windshield, then calmly turns his head toward the camera with a composed expression. Overcast misty pine trees glide past outside the windows. Natural overcast lighting, shallow depth of field.
+
+Shot 2 (00:02–00:04) — Interior Door Detail Shot
+
+Cinematic 35mm static medium close-up shot inside the classic vintage car, focused squarely on the red leather passenger door panel, chrome door handle, red leather seat bolster, and rectangular side mirror. No people in frame. Outside the window, dense dark-green pine forest streaks past in smooth motion blur. Moody overcast light, rich red leather texture, subtle film grain.
+
+Shot 3 (00:04–00:05) — Forward Tracking Road POV
+
+Cinematic 35mm forward tracking shot from inside the car just above the red leather dashboard and white hood with silver windshield wipers visible at the bottom edge of frame. Driving smoothly down an empty straight two-lane asphalt road with a double yellow center line, flanked on both sides by towering dark evergreen pine trees fading into thick white mountain mist ahead. Overcast moody atmosphere.
+
+Shot 4 (00:05–00:07) — Over-the-Shoulder & Rearview Mirror Close-Up Eye Shot
+
+Cinematic 35mm static shot from the back seat directly behind the driver's head and left shoulder, framing the classic red leather dashboard, three round black air vents, black Mercedes steering wheel, and foggy pine-lined road ahead. Sharp focal pull onto the rectangular rearview mirror at the top right, revealing a crisp close-up reflection of the South Asian man's intense dark eyes and slightly furrowed dark eyebrows from the reference image looking steadily forward into the mirror. Overcast diffused light, shallow depth of field on the driver's shoulder.
+
+Shot 5 (00:07–00:08) — Static Interior Exit Shot
+
+Cinematic 35mm static medium shot from the back seat of the now-parked classic vintage car, centered on the classic black steering wheel, red leather dashboard, and foggy pine forest outside the windshield. The South Asian man in the off-white linen shirt leans left, opens the driver's door, and steps out of the car, exiting frame left as the camera remains completely still.
+
+Shot 6 (00:08–00:10) — Wide-Angle Establishing Shot on Hood
+
+Cinematic 35mm static wide-angle establishing shot at a misty gravel pullout backed by a dense dark-green pine forest and fog-shrouded mountain ridge. Centered in the lower half of the frame, the classic white vintage Mercedes-Benz convertible (with beige soft top raised) is parked at a slight angle. The South Asian man from the reference image sits casually perched on the front left corner of the hood, one knee bent up, hands resting on his leg, head tilted up looking thoughtfully toward the overcast sky. Deep atmospheric mist, balanced symmetrical framing.
+
+Shot 7 (00:10–00:12) — Medium Close-Up Static Shot on Hood
+
+Cinematic 35mm static medium close-up shot (chest-up framing) of the South Asian man from the reference image sitting on the white classic car hood against softly blurred dark pine trees and misty mountain slopes. Keep his exact facial features—thick wavy black hair, furrowed dark eyebrows, dark eyes, short trimmed black beard and mustache. He starts with his chin tilted upward gazing at the overcast sky, then slowly lowers his head and looks thoughtfully off-camera to the left with a calm, brooding expression. Soft overcast daylight, crisp facial detail, creamy bokeh background.
+
+Shot 8 (00:12–00:15) — Tight Medium Close-Up Through Driver Window
+
+Cinematic 35mm tight medium close-up shot from outside the front driver-side corner of the parked classic white convertible on the foggy forest road, framing past the chrome side mirror and windshield A-pillar in the foreground with the empty double-yellow-line road disappearing into mist behind the car. The South Asian man from the reference image leans slightly sideways in the driver's seat with his arm resting by the window, looking directly and intensely into the camera lens. Maintain his exact facial likeness, natural skin texture, moody overcast lighting, shallow depth of field.
