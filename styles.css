@@ -690,9 +690,94 @@ body {
   border-color: var(--success);
 }
 
-/* Prompt List Inside Each Video Card */
+/* View / Hide Prompts Toggle Bar */
+.prompt-toggle-bar {
+  padding: 10px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.prompt-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(124, 92, 255, 0.32);
+  background: rgba(124, 92, 255, 0.12);
+  color: #e4ddff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.18s var(--bounce);
+}
+
+.prompt-toggle-btn:hover {
+  background: rgba(124, 92, 255, 0.22);
+  border-color: rgba(124, 92, 255, 0.55);
+}
+
+.prompt-toggle-btn:active {
+  transform: scale(0.98);
+}
+
+.prompt-toggle-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prompt-toggle-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--accent-secondary);
+}
+
+.prompt-toggle-chevron {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s var(--spring);
+}
+
+.video-card.expanded .prompt-toggle-btn {
+  background: rgba(34, 211, 238, 0.12);
+  border-color: rgba(34, 211, 238, 0.35);
+  color: #cffafe;
+}
+
+.video-card.expanded .prompt-toggle-chevron {
+  transform: rotate(180deg);
+}
+
+/* Prompt List Inside Each Video Card (collapsed initially) */
+.video-card:not(.expanded) .prompt-list {
+  display: none;
+}
+
+.video-card.expanded .prompt-list {
+  display: flex;
+  animation: promptReveal 0.36s var(--spring);
+}
+
+@keyframes promptReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .prompt-list {
-  padding: 12px;
+  padding: 0 12px 12px;
   display: flex;
   flex-direction: column;
   gap: 10px;

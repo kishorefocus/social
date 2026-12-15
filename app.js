@@ -77,6 +77,37 @@
     return prompts.join('\n\n');
   }
 
+  // Add "View Prompts" toggle bar below each card's image header (collapsed initially)
+  document.querySelectorAll('.video-card').forEach((card) => {
+    const promptList = card.querySelector('.prompt-list');
+    if (!promptList) return;
+
+    const count = promptList.querySelectorAll('.prompt-item').length;
+    const toggleBar = document.createElement('div');
+    toggleBar.className = 'prompt-toggle-bar';
+    toggleBar.innerHTML = `
+      <button class="prompt-toggle-btn" type="button" aria-expanded="false">
+        <span class="prompt-toggle-left">
+          <span class="prompt-toggle-text">View Prompts</span>
+          <span class="prompt-toggle-count">${count} ${count === 1 ? 'prompt' : 'prompts'}</span>
+        </span>
+        <svg class="prompt-toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+    `;
+
+    card.insertBefore(toggleBar, promptList);
+
+    const toggleBtn = toggleBar.querySelector('.prompt-toggle-btn');
+    const toggleText = toggleBar.querySelector('.prompt-toggle-text');
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = card.classList.toggle('expanded');
+      toggleBtn.setAttribute('aria-expanded', String(isExpanded));
+      toggleText.textContent = isExpanded ? 'Hide Prompts' : 'View Prompts';
+    });
+  });
+
   // Individual prompt copy buttons
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
