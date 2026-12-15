@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hair Recovery & Daily Routine Tracker</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEMING (LIGHT / DARK)
+       ========================================================================== */
+    :root {
+      --bg: #f3f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-faint: #94a3b8;
+
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-text: #065f46;
+
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --blue-text: #1e40af;
+
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --nav-height: 68px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #243044;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-faint: #64748b;
+
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --emerald-text: #6ee7b7;
+
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.15);
+      --blue-border: rgba(59, 130, 246, 0.35);
+      --blue-text: #93c5fd;
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --amber-text: #fcd34d;
+
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       BASE & LAYOUT
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 12px) + 16px);
+    }
+
+    /* ==========================================================================
+       TOP HEADER
+       ========================================================================== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1px;
+    }
+
+    .today-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 10px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-meta strong {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), #14b8a6);
+      border-radius: 999px;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Controls Row: Minoxidil Mode + Reset Buttons */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn.active {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reset-group {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .text-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .text-btn:active {
+      transform: scale(0.96);
+    }
+
+    .text-btn.danger:hover {
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT AREA
+       ========================================================================== */
+    .main {
+      padding: 14px 14px 20px;
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Day Pill Selector (Tab 1) */
+    .day-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .day-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-pill {
+      flex: 1 0 auto;
+      min-width: 56px;
+      min-height: 48px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .day-pill .day-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .day-pill .day-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .day-pill .tag-shampoo {
+      background: var(--blue-soft);
+      color: var(--blue-text);
+    }
+
+    .day-pill .tag-rinse {
+      color: var(--text-faint);
+    }
+
+    .day-pill.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .day-pill.active .day-tag {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .day-pill.is-today::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .day-pill.active.is-today::after {
+      background: #ffffff;
+    }
+
+    /* Info Banners */
+    .banner {
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .banner-blue {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-text);
+    }
+
+    .banner-amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .banner-emerald {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    .banner-icon {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .banner strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+
+    /* ==========================================================================
+       CHECKLIST CARDS
+       ========================================================================== */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 54px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      box-shadow: var(--shadow-sm);
+      user-select: none;
+    }
+
+    .task-card:active {
+      transform: scale(0.99);
+    }
+
+    .task-card.hair-task {
+      border-left: 4px solid var(--emerald);
+    }
+
+    .task-card.shampoo-task {
+      border-left: 4px solid var(--blue);
+    }
+
+    .task-card.derma-task {
+      border-left: 4px solid var(--amber);
+    }
+
+    .task-card.completed {
+      background: var(--surface-alt);
+      opacity: 0.78;
+    }
+
+    /* Custom Large Thumb-Friendly Checkbox */
+    .check-box {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      color: transparent;
+    }
+
+    .task-card.hair-task .check-box {
+      border-color: var(--emerald);
+    }
+
+    .task-card.shampoo-task .check-box {
+      border-color: var(--blue);
+    }
+
+    .task-card.derma-task .check-box {
+      border-color: var(--amber);
+    }
+
+    .task-card.completed .check-box {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    .task-card.shampoo-task.completed .check-box {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .task-card.derma-task.completed .check-box {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .task-time {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .badge-hair {
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+    }
+
+    .badge-shampoo {
+      background: var(--blue-soft);
+      color: var(--blue-text);
+    }
+
+    .badge-derma {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .task-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 2px;
+      transition: color 0.15s ease;
+    }
+
+    .task-card.completed .task-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       WEEKLY SHEET (TAB 3)
+       ========================================================================== */
+    .weekly-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .weekly-summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .weekly-summary-top h2 {
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .weekly-summary-top span {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .weekly-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .week-day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .week-day-card.is-today-card {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 1px var(--emerald-border);
+    }
+
+    .week-day-card.is-sunday-card {
+      border-color: var(--amber-border);
+    }
+
+    .week-day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+
+    .week-day-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .week-cell {
+      min-height: 52px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 8px 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .week-cell:active {
+      transform: scale(0.98);
+    }
+
+    .week-cell.checked {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .week-cell.shampoo-cell.checked {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+    }
+
+    .week-cell.derma-cell.checked {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .week-cell.locked {
+      cursor: default;
+      opacity: 0.72;
+      background: var(--surface-alt);
+      border-style: dashed;
+    }
+
+    .week-cell.locked:active {
+      transform: none;
+    }
+
+    .mini-check {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .week-cell.checked .mini-check {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .week-cell.shampoo-cell.checked .mini-check {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .week-cell.derma-cell.checked .mini-check {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .week-cell-text {
+      min-width: 0;
+    }
+
+    .week-cell-time {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: block;
+    }
+
+    .week-cell-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .week-cell.checked .week-cell-label {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Collapsible Tips Card */
+    .tips-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tips-toggle {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .tips-chevron {
+      transition: transform 0.2s ease;
+      color: var(--text-muted);
+    }
+
+    .tips-card.open .tips-chevron {
+      transform: rotate(180deg);
+    }
+
+    .tips-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tips-card.open .tips-body {
+      display: block;
+    }
+
+    .tips-list {
+      list-style: none;
+      padding: 10px 0 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .tips-list li strong {
+      color: var(--text);
+    }
+
+    /* ==========================================================================
+       STICKY BOTTOM NAVIGATION BAR
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 40;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.15s ease;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--emerald);
+    }
+
+    .nav-btn.active[data-tab="sunday"] {
+      color: var(--amber);
+    }
+
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22%;
+      right: 22%;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: currentColor;
+    }
+
+    /* ==========================================================================
+       CUSTOM CONFIRMATION MODAL (NO alert/confirm)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .modal-box p {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .modal-btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .modal-btn.confirm-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12z"/>
+              <path d="M12 13V7"/>
+              <path d="M9.5 9.5 12 7l2.5 2.5"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Hair &amp; Daily Routine</h1>
+            <div class="brand-sub">
+              <span id="todayLabel">Today</span>
+              <span class="today-pill" id="todayBadge">Auto</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle Theme">
+            <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Today's Progress Bar -->
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="todayProgressLabel">Today's Progress</span>
+          <strong id="todayProgressPct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="todayProgressFill"></div>
+        </div>
+      </div>
+
+      <!-- Minoxidil Mode & Reset Controls -->
+      <div class="controls-row">
+        <div class="mode-switch" role="group" aria-label="Minoxidil Mode">
+          <button class="mode-btn" id="mode2x" data-mode="2x">2x Daily</button>
+          <button class="mode-btn" id="modeNight" data-mode="night">Night Only 8 PM</button>
+        </div>
+        <div class="reset-group">
+          <button class="text-btn" id="resetTodayBtn">Reset Today</button>
+          <button class="text-btn danger" id="resetWeekBtn">Reset Week</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- TAB 1: DAILY (MON-SAT) -->
+      <section class="tab-panel active" id="panel-daily">
+        <div class="day-pills" id="dayPills" role="tablist" aria-label="Select day Monday to Saturday"></div>
+        <div id="dailyBanner"></div>
+        <div class="task-list" id="dailyTaskList"></div>
+      </section>
+
+      <!-- TAB 2: SUNDAY (DERMA) -->
+      <section class="tab-panel" id="panel-sunday">
+        <div class="banner banner-amber">
+          <div class="banner-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Derma Roller Day — No Minoxidil for 24 Hours</strong>
+            Skip both morning and night Minoxidil today. Resume Monday at 8:15 AM after your bath.
+          </div>
+        </div>
+        <div class="task-list" id="sundayTaskList"></div>
+      </section>
+
+      <!-- TAB 3: WEEKLY SHEET -->
+      <section class="tab-panel" id="panel-weekly">
+        <div class="weekly-summary">
+          <div class="weekly-summary-top">
+            <h2>Weekly Hair Routine</h2>
+            <span id="weeklyProgressText">0 / 0 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="weeklyProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="weekly-cards" id="weeklyCards"></div>
+
+        <!-- Collapsible Quick Tips & Rules -->
+        <div class="tips-card" id="tipsCard">
+          <button class="tips-toggle" id="tipsToggle" aria-expanded="false">
+            <span>Quick Tips &amp; Rules</span>
+            <svg class="tips-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="tips-body">
+            <ul class="tips-list">
+              <li><strong>1. Leave Minoxidil on 4+ hours:</strong> Never shampoo right after applying—it is a leave-in treatment.</li>
+              <li><strong>2. Strict 24-hour Derma Roller gap:</strong> Never apply Minoxidil on freshly microneedled skin; resume Monday at 8:15 AM.</li>
+              <li><strong>3. Wash hands with soap:</strong> Always wash hands right after your ~8:00 PM application before touching your phone, laptop, or face.</li>
+              <li><strong>4. Change pillowcase 1–2x/week:</strong> Keeps leftover minoxidil and sweat from irritating your scalp or forehead.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- STICKY BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-tab="daily">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+          <path d="m9 16 2 2 4-4"/>
+        </svg>
+        <span>Daily (Mon–Sat)</span>
+      </button>
+      <button class="nav-btn" data-tab="sunday">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <span>Sunday (Derma)</span>
+      </button>
+      <button class="nav-btn" data-tab="weekly">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <line x1="3" y1="9" x2="21" y2="9"/>
+          <line x1="3" y1="15" x2="21" y2="15"/>
+          <line x1="9" y1="9" x2="9" y2="21"/>
+        </svg>
+        <span>Weekly Sheet</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">Confirm Reset</h3>
+      <p id="modalMessage">Are you sure you want to clear these checkboxes?</p>
+      <div class="modal-actions">
+        <button class="modal-btn" id="modalCancel">Cancel</button>
+        <button class="modal-btn confirm-danger" id="modalConfirm">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         CONSTANTS & ROUTINE DEFINITIONS
+         ======================================================================== */
+      const STORAGE_KEY = 'hair_routine_tracker_v1';
+
+      const DAYS = [
+        { key: 'mon', short: 'Mon', full: 'Monday', shampoo: false },
+        { key: 'tue', short: 'Tue', full: 'Tuesday', shampoo: false },
+        { key: 'wed', short: 'Wed', full: 'Wednesday', shampoo: true },
+        { key: 'thu', short: 'Thu', full: 'Thursday', shampoo: false },
+        { key: 'fri', short: 'Fri', full: 'Friday', shampoo: true },
+        { key: 'sat', short: 'Sat', full: 'Saturday', shampoo: false },
+        { key: 'sun', short: 'Sun', full: 'Sunday', shampoo: true, derma: true }
+      ];
+
+      // JS Date.getDay(): 0 = Sun, 1 = Mon ... 6 = Sat
+      const JS_DAY_TO_KEY = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+      const TODAY_KEY = JS_DAY_TO_KEY[new Date().getDay()];
+      const TODAY_OBJ = DAYS.find(d => d.key === TODAY_KEY);
+
+      function getMonSatTasks(dayKey) {
+        const isShampoo = dayKey === 'wed' || dayKey === 'fri';
+        return [
+          {
+            key: 'wake',
+            time: '5:00 AM',
+            title: 'Wake up & drink a glass of water',
+            note: 'Do NOT apply minoxidil before jogging — sweat washes it off.'
+          },
+          {
+            key: 'jog',
+            time: '5:15 – 6:30 AM',
+            title: 'Morning jogging',
+            note: 'Cardio boosts blood circulation to the scalp.'
+          },
+          {
+            key: 'rest',
+            time: '6:30 – 7:30 AM',
+            title: 'Rest & cool down',
+            note: 'Let your scalp stop sweating completely before bathing.'
+          },
+          {
+            key: 'bath',
+            time: '7:30 – 8:00 AM',
+            title: isShampoo ? 'Shampoo Bath' : 'Water Rinse Bath',
+            note: isShampoo
+              ? 'Mild sulfate-free shampoo → towel-dry & let scalp air-dry completely.'
+              : 'Plain water rinse or keep hair dry → let scalp dry completely.',
+            hair: true,
+            shampoo: isShampoo
+          },
+          {
+            key: 'minox_am',
+            time: '8:10 – 8:20 AM',
+            title: 'Minoxidil – Dose 1 (1 ml)',
+            note: 'Apply on completely dry scalp along hairline & temples. Shift right after 8:30 AM meeting if on camera; wash hands after.',
+            hair: true,
+            minoxMorning: true
+          },
+          {
+            key: 'meeting',
+            time: '8:30 AM',
+            title: 'Job meeting',
+            note: 'Daily work sync.'
+          },
+          {
+            key: 'breakfast',
+            time: 'Post-meeting',
+            title: 'Breakfast & work',
+            note: 'Include protein: 2–3 eggs, sprouts, or dal/dosa with sambar.'
+          },
+          {
+            key: 'lunch',
+            time: 'Midday',
+            title: 'Lunch & work / startup plan',
+            note: 'Balanced meal with protein & veggies.'
+          },
+          {
+            key: 'gummy',
+            time: 'After Lunch',
+            title: 'Take 1 Man Matters Hair Gummy',
+            note: 'Take with a full glass of water right after lunch.',
+            hair: true
+          },
+          {
+            key: 'tea',
+            time: 'Evening',
+            title: 'Tea & evening fresh-up',
+            note: 'Have a handful of roasted pumpkin seeds or soaked almonds/walnuts.'
+          },
+          {
+            key: 'minox_pm',
+            time: '~8:00 PM',
+            title: 'Minoxidil – Dose 2 (1 ml)',
+            note: 'Apply on clean, dry scalp before/during TV & reel editing. Wash hands well with soap before touching phone/laptop.',
+            hair: true
+          },
+          {
+            key: 'tv_reels',
+            time: 'Evening',
+            title: 'TV watching & Instagram reel editing',
+            note: 'Posting on alternate days.'
+          },
+          {
+            key: 'sleep',
+            time: 'Night',
+            title: 'Dinner & sleep',
+            note: 'Ensure minoxidil was applied 1–2 hrs before bed so scalp is 100% dry.'
+          }
+        ];
+      }
+
+      const SUNDAY_TASKS = [
+        {
+          key: 'wake',
+          time: '5:00 AM',
+          title: 'Wake up & drink a glass of water',
+          note: 'Hydrate first thing in the morning.'
+        },
+        {
+          key: 'jog',
+          time: '5:15 – 6:30 AM',
+          title: 'Morning jogging',
+          note: 'Normal morning run.'
+        },
+        {
+          key: 'rest',
+          time: '6:30 – 7:30 AM',
+          title: 'Rest & cool down',
+          note: 'Let scalp stop sweating completely before shampooing.'
+        },
+        {
+          key: 'bath',
+          time: '7:30 – 8:00 AM',
+          title: 'Shampoo Bath',
+          note: 'Wash thoroughly with mild shampoo so scalp is clean & oil-free, then air-dry completely.',
+          hair: true,
+          shampoo: true
+        },
+        {
+          key: 'derma',
+          time: '8:00 – 8:15 AM',
+          title: 'Derma Roller Session',
+          note: 'Sanitize in 70% rubbing alcohol 5–10 min → roll gently 4–6x horizontal, vertical & diagonal with light pressure (no bleeding) → sanitize & store. SKIP Morning Minoxidil.',
+          hair: true,
+          derma: true
+        },
+        {
+          key: 'breakfast',
+          time: 'Post-morning',
+          title: 'Breakfast & rest',
+          note: 'Protein-rich meal (eggs, sprouts, paneer, or dal).'
+        },
+        {
+          key: 'lunch',
+          time: 'Midday',
+          title: 'Lunch & personal / startup time',
+          note: 'Balanced midday meal.'
+        },
+        {
+          key: 'gummy',
+          time: 'After Lunch',
+          title: 'Take 1 Man Matters Hair Gummy',
+          note: 'Take with a full glass of water right after lunch.',
+          hair: true
+        },
+        {
+          key: 'evening',
+          time: 'Evening',
+          title: 'Tea, fresh-up, TV & Instagram reel editing',
+          note: 'Snack on roasted pumpkin seeds or nuts.'
+        },
+        {
+          key: 'sleep',
+          time: 'Night',
+          title: 'Dinner & sleep',
+          note: 'SKIP Night Minoxidil — full 24-hr recovery gap before Monday 8:15 AM.'
+        }
+      ];
+
+      /* ========================================================================
+         STATE MANAGEMENT & PERSISTENCE
+         ======================================================================== */
+      function createEmptyChecks() {
+        const obj = {};
+        DAYS.forEach(d => { obj[d.key] = {}; });
+        return obj;
+      }
+
+      function loadState() {
+        const fallback = {
+          checks: createEmptyChecks(),
+          minoxMode: '2x', // '2x' or 'night'
+          theme: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return {
+            checks: Object.assign(createEmptyChecks(), parsed.checks || {}),
+            minoxMode: parsed.minoxMode === 'night' ? 'night' : '2x',
+            theme: parsed.theme === 'dark' ? 'dark' : 'light'
+          };
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      let state = loadState();
+      let selectedMonSatDay = TODAY_KEY === 'sun' ? 'mon' : TODAY_KEY;
+      let activeTab = TODAY_KEY === 'sun' ? 'sunday' : 'daily';
+      let pendingResetAction = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota errors gracefully
+        }
+      }
+
+      function isChecked(dayKey, taskKey) {
+        return Boolean(state.checks[dayKey] && state.checks[dayKey][taskKey]);
+      }
+
+      function toggleTask(dayKey, taskKey) {
+        if (!state.checks[dayKey]) state.checks[dayKey] = {};
+        state.checks[dayKey][taskKey] = !state.checks[dayKey][taskKey];
+        saveState();
+        renderAll();
+      }
+
+      /* ========================================================================
+         HELPERS
+         ======================================================================== */
+      function getVisibleTasksForDay(dayKey) {
+        if (dayKey === 'sun') return SUNDAY_TASKS;
+        return getMonSatTasks(dayKey).filter(t => !(t.minoxMorning && state.minoxMode === 'night'));
+      }
+
+      function checkSvg(size) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+      }
+
+      /* ========================================================================
+         RENDERING FUNCTIONS
+         ======================================================================== */
+      function renderTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const icon = document.getElementById('themeIcon');
+        if (state.theme === 'dark') {
+          icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+        } else {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        }
+      }
+
+      function renderHeader() {
+        document.getElementById('todayLabel').textContent = TODAY_OBJ.full;
+        const badge = document.getElementById('todayBadge');
+        if (TODAY_KEY === 'sun') {
+          badge.textContent = 'Derma Day';
+          badge.style.background = 'var(--amber-soft)';
+          badge.style.color = 'var(--amber-text)';
+          badge.style.borderColor = 'var(--amber-border)';
+        } else if (TODAY_OBJ.shampoo) {
+          badge.textContent = 'Shampoo Day';
+          badge.style.background = 'var(--blue-soft)';
+          badge.style.color = 'var(--blue-text)';
+          badge.style.borderColor = 'var(--blue-border)';
+        } else {
+          badge.textContent = 'Routine Day';
+          badge.style.background = 'var(--emerald-soft)';
+          badge.style.color = 'var(--emerald-text)';
+          badge.style.borderColor = 'var(--emerald-border)';
+        }
+
+        // Today's completion progress
+        const todayTasks = getVisibleTasksForDay(TODAY_KEY);
+        const doneCount = todayTasks.filter(t => isChecked(TODAY_KEY, t.key)).length;
+        const pct = todayTasks.length ? Math.round((doneCount / todayTasks.length) * 100) : 0;
+
+        document.getElementById('todayProgressLabel').textContent = `Today (${TODAY_OBJ.short}): ${doneCount}/${todayTasks.length} tasks`;
+        document.getElementById('todayProgressPct').textContent = `${pct}%`;
+        document.getElementById('todayProgressFill').style.width = `${pct}%`;
+
+        // Minoxidil mode buttons
+        document.getElementById('mode2x').classList.toggle('active', state.minoxMode === '2x');
+        document.getElementById('modeNight').classList.toggle('active', state.minoxMode === 'night');
+      }
+
+      function renderDayPills() {
+        const container = document.getElementById('dayPills');
+        container.innerHTML = DAYS.slice(0, 6).map(d => {
+          const isActive = d.key === selectedMonSatDay;
+          const isToday = d.key === TODAY_KEY;
+          const tagHtml = d.shampoo
+            ? '<span class="day-tag tag-shampoo">Shampoo</span>'
+            : '<span class="day-tag tag-rinse">Rinse</span>';
+          return `
+            <button class="day-pill ${isActive ? 'active' : ''} ${isToday ? 'is-today' : ''}" data-day="${d.key}" role="tab" aria-selected="${isActive}">
+              <span class="day-name">${d.short}</span>
+              ${tagHtml}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderTaskCards(dayKey, tasks, containerEl) {
+        containerEl.innerHTML = tasks.map(t => {
+          const checked = isChecked(dayKey, t.key);
+          let typeClass = '';
+          let badgeHtml = '';
+
+          if (t.derma) {
+            typeClass = 'derma-task';
+            badgeHtml = '<span class="badge badge-derma">Derma Roller</span>';
+          } else if (t.shampoo) {
+            typeClass = 'shampoo-task';
+            badgeHtml = '<span class="badge badge-shampoo">Shampoo Day</span>';
+          } else if (t.hair) {
+            typeClass = 'hair-task';
+            badgeHtml = '<span class="badge badge-hair">Hair Care</span>';
+          }
+
+          return `
+            <div class="task-card ${typeClass} ${checked ? 'completed' : ''}" data-day="${dayKey}" data-task="${t.key}" role="checkbox" aria-checked="${checked}" tabindex="0">
+              <div class="check-box" aria-hidden="true">${checkSvg(15)}</div>
+              <div class="task-body">
+                <div class="task-top">
+                  <span class="task-time">${t.time}</span>
+                  ${badgeHtml}
+                </div>
+                <p class="task-title">${t.title}</p>
+                <p class="task-note">${t.note}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderDailyTab() {
+        renderDayPills();
+        const dayObj = DAYS.find(d => d.key === selectedMonSatDay);
+        const bannerEl = document.getElementById('dailyBanner');
+
+        if (dayObj.shampoo) {
+          bannerEl.innerHTML = `
+            <div class="banner banner-blue">
+              <div class="banner-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                </svg>
+              </div>
+              <div>
+                <strong>${dayObj.full} is a Shampoo Day</strong>
+                Use a mild sulfate-free shampoo at 7:30 AM and let your scalp air-dry completely before Minoxidil.
+              </div>
+            </div>
+          `;
+        } else {
+          bannerEl.innerHTML = '';
+        }
+
+        const tasks = getVisibleTasksForDay(selectedMonSatDay);
+        renderTaskCards(selectedMonSatDay, tasks, document.getElementById('dailyTaskList'));
+      }
+
+      function renderSundayTab() {
+        renderTaskCards('sun', SUNDAY_TASKS, document.getElementById('sundayTaskList'));
+      }
+
+      function renderWeeklyTab() {
+        const container = document.getElementById('weeklyCards');
+        let totalHairTasks = 0;
+        let doneHairTasks = 0;
+
+        container.innerHTML = DAYS.map(d => {
+          const isSun = d.key === 'sun';
+          const isToday = d.key === TODAY_KEY;
+
+          // 4 columns per day
+          const cells = [];
+
+          // Col 1: 7:30 AM Bath
+          const bathChecked = isChecked(d.key, 'bath');
+          totalHairTasks++;
+          if (bathChecked) doneHairTasks++;
+          cells.push({
+            taskKey: 'bath',
+            time: '7:30 AM Bath',
+            label: d.shampoo ? 'Shampoo' : 'Water Rinse',
+            checked: bathChecked,
+            extraClass: d.shampoo ? 'shampoo-cell' : ''
+          });
+
+          // Col 2: ~8:15 AM Post-Bath
+          if (isSun) {
+            const dermaChecked = isChecked('sun', 'derma');
+            totalHairTasks++;
+            if (dermaChecked) doneHairTasks++;
+            cells.push({
+              taskKey: 'derma',
+              time: '~8:15 AM',
+              label: 'Derma Roller',
+              checked: dermaChecked,
+              extraClass: 'derma-cell'
+            });
+          } else if (state.minoxMode === 'night') {
+            cells.push({
+              locked: true,
+              time: '~8:15 AM',
+              label: 'Skip (Night Mode)'
+            });
+          } else {
+            const amChecked = isChecked(d.key, 'minox_am');
+            totalHairTasks++;
+            if (amChecked) doneHairTasks++;
+            cells.push({
+              taskKey: 'minox_am',
+              time: '~8:15 AM',
+              label: 'Minoxidil 1 ml',
+              checked: amChecked
+            });
+          }
+
+          // Col 3: After Lunch
+          const gummyChecked = isChecked(d.key, 'gummy');
+          totalHairTasks++;
+          if (gummyChecked) doneHairTasks++;
+          cells.push({
+            taskKey: 'gummy',
+            time: 'After Lunch',
+            label: '1 Hair Gummy',
+            checked: gummyChecked
+          });
+
+          // Col 4: ~8:00 PM Evening
+          if (isSun) {
+            cells.push({
+              locked: true,
+              time: '~8:00 PM',
+              label: 'Skip (24h gap)'
+            });
+          } else {
+            const pmChecked = isChecked(d.key, 'minox_pm');
+            totalHairTasks++;
+            if (pmChecked) doneHairTasks++;
+            cells.push({
+              taskKey: 'minox_pm',
+              time: '~8:00 PM',
+              label: 'Minoxidil 1 ml',
+              checked: pmChecked
+            });
+          }
+
+          const dayBadge = isSun
+            ? '<span class="badge badge-derma">Derma Day</span>'
+            : d.shampoo
+              ? '<span class="badge badge-shampoo">Shampoo Day</span>'
+              : '';
+
+          const todayTag = isToday ? '<span class="today-pill">Today</span>' : '';
+
+          const cellsHtml = cells.map(c => {
+            if (c.locked) {
+              return `
+                <div class="week-cell locked" aria-disabled="true">
+                  <div class="mini-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-faint);">
+                      <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                  </div>
+                  <div class="week-cell-text">
+                    <span class="week-cell-time">${c.time}</span>
+                    <span class="week-cell-label">${c.label}</span>
+                  </div>
+                </div>
+              `;
+            }
+            return `
+              <div class="week-cell ${c.extraClass || ''} ${c.checked ? 'checked' : ''}" data-day="${d.key}" data-task="${c.taskKey}" role="checkbox" aria-checked="${c.checked}" tabindex="0">
+                <div class="mini-check" aria-hidden="true">${checkSvg(13)}</div>
+                <div class="week-cell-text">
+                  <span class="week-cell-time">${c.time}</span>
+                  <span class="week-cell-label">${c.label}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="week-day-card ${isToday ? 'is-today-card' : ''} ${isSun ? 'is-sunday-card' : ''}">
+              <div class="week-day-header">
+                <div class="week-day-title">${d.full} ${todayTag}</div>
+                ${dayBadge}
+              </div>
+              <div class="week-grid">${cellsHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        const pct = totalHairTasks ? Math.round((doneHairTasks / totalHairTasks) * 100) : 0;
+        document.getElementById('weeklyProgressText').textContent = `${doneHairTasks} / ${totalHairTasks} (${pct}%)`;
+        document.getElementById('weeklyProgressFill').style.width = `${pct}%`;
+      }
+
+      function renderTabs() {
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('active', p.id === `panel-${activeTab}`);
+        });
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === activeTab);
+        });
+      }
+
+      function renderAll() {
+        renderTheme();
+        renderHeader();
+        renderTabs();
+        renderDailyTab();
+        renderSundayTab();
+        renderWeeklyTab();
+      }
+
+      /* ========================================================================
+         EVENT LISTENERS
+         ======================================================================== */
+      // Theme toggle
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        renderTheme();
+      });
+
+      // Minoxidil mode toggle
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.minoxMode = btn.dataset.mode;
+          saveState();
+          renderAll();
+        });
+      });
+
+      // Bottom navigation
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          renderTabs();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Day pill selection (delegated)
+      document.getElementById('dayPills').addEventListener('click', (e) => {
+        const pill = e.target.closest('.day-pill');
+        if (!pill) return;
+        selectedMonSatDay = pill.dataset.day;
+        renderDailyTab();
+      });
+
+      // Task checkbox toggling (delegated across Daily, Sunday, Weekly)
+      document.querySelector('.main').addEventListener('click', (e) => {
+        const card = e.target.closest('.task-card, .week-cell:not(.locked)');
+        if (!card) return;
+        toggleTask(card.dataset.day, card.dataset.task);
+      });
+
+      document.querySelector('.main').addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const card = e.target.closest('.task-card, .week-cell:not(.locked)');
+        if (!card) return;
+        e.preventDefault();
+        toggleTask(card.dataset.day, card.dataset.task);
+      });
+
+      // Collapsible Tips Card
+      document.getElementById('tipsToggle').addEventListener('click', () => {
+        const card = document.getElementById('tipsCard');
+        const isOpen = card.classList.toggle('open');
+        document.getElementById('tipsToggle').setAttribute('aria-expanded', String(isOpen));
+      });
+
+      // Custom Confirmation Modal for Reset Today / Reset Week
+      const modal = document.getElementById('confirmModal');
+      function openModal(title, message, onConfirm) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalMessage').textContent = message;
+        pendingResetAction = onConfirm;
+        modal.classList.add('open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        pendingResetAction = null;
+      }
+
+      document.getElementById('resetTodayBtn').addEventListener('click', () => {
+        openModal(
+          `Reset ${TODAY_OBJ.full}?`,
+          `This will uncheck all tasks for today (${TODAY_OBJ.full}) while keeping the rest of the week saved.`,
+          () => {
+            state.checks[TODAY_KEY] = {};
+            saveState();
+            renderAll();
+          }
+        );
+      });
+
+      document.getElementById('resetWeekBtn').addEventListener('click', () => {
+        openModal(
+          'Reset Entire Week?',
+          'This will clear all checked boxes from Monday through Sunday.',
+          () => {
+            state.checks = createEmptyChecks();
+            saveState();
+            renderAll();
+          }
+        );
+      });
+
+      document.getElementById('modalCancel').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.getElementById('modalConfirm').addEventListener('click', () => {
+        if (typeof pendingResetAction === 'function') pendingResetAction();
+        closeModal();
+      });
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
